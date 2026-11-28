@@ -110,7 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       navigator.clipboard.writeText(email).then(() => {
         showToast('Email address copied to clipboard!');
       }).catch(() => {
-        showToast('Email: azadlal@example.com');
+        showToast(`Email: ${email}`);
       });
     });
   }
@@ -129,49 +129,6 @@ document.addEventListener('DOMContentLoaded', () => {
     toastTimeout = setTimeout(() => {
       toast.classList.remove('show');
     }, 3200);
-  }
-
-  // Contact Form Handling (Client-side interactive demo)
-  const contactForm = document.getElementById('contact-form');
-  const formFeedback = document.getElementById('form-feedback');
-  const submitBtn = document.getElementById('submit-btn');
-
-  if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-
-      const name = document.getElementById('name').value.trim();
-      const email = document.getElementById('email').value.trim();
-      const message = document.getElementById('message').value.trim();
-
-      if (!name || !email || !message) {
-        showFormFeedback('Please fill out all required fields.', 'error');
-        return;
-      }
-
-      // Simulate sending
-      submitBtn.disabled = true;
-      submitBtn.innerHTML = '<span>Sending Message...</span>';
-
-      setTimeout(() => {
-        submitBtn.disabled = false;
-        submitBtn.innerHTML = `<span>Send Message</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>`;
-        contactForm.reset();
-        showFormFeedback(`Thanks, ${name}! Your message has been sent successfully. I will get back to you promptly.`, 'success');
-        showToast('Message sent successfully!');
-      }, 900);
-    });
-  }
-
-  function showFormFeedback(msg, type) {
-    if (!formFeedback) return;
-    formFeedback.textContent = msg;
-    formFeedback.className = `form-feedback ${type}`;
-    formFeedback.style.display = 'block';
-
-    setTimeout(() => {
-      formFeedback.style.display = 'none';
-    }, 6000);
   }
 });
 
