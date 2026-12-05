@@ -4,10 +4,70 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#070a0f">
-  <title>Azad Lal | Software Engineer</title>
+  <meta name="theme-color" content="#060910">
+  <title>Azad Lal | Software Engineer, Creator &amp; Athlete</title>
   <meta name="description"
-    content="Portfolio of Azad Lal, Software Engineer specializing in full-stack engineering, distributed systems, and scalable web architecture.">
+    content="Portfolio of Azad Lal — Software Engineer specializing in Python, Django, Flask, TypeScript, scalable backend architectures, and modern full-stack web engineering.">
+  <meta name="keywords"
+    content="Azad Lal, Software Engineer, Full Stack Developer, Python Developer, Django, Flask, TypeScript, PostgreSQL, Redis, Web Architecture, Portfolio">
+  <meta name="author" content="Azad Lal">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <link rel="canonical" href="https://azadlal.in/">
+
+  <!-- Browser Tab Icons (Black Circle + Green Dot) -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="icon" type="image/png" sizes="180x180" href="assets/favicon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/favicon.png">
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Azad Lal">
+  <meta property="og:title" content="Azad Lal | Software Engineer">
+  <meta property="og:description"
+    content="Software Engineer building resilient backend systems, scalable APIs, and responsive full-stack web experiences.">
+  <meta property="og:url" content="https://azadlal.in/">
+  <meta property="og:image" content="home.webp">
+  <meta property="og:image:alt" content="Azad Lal - Software Engineer">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Azad Lal | Software Engineer">
+  <meta name="twitter:description"
+    content="Software Engineer building resilient backend systems, scalable APIs, and responsive web experiences.">
+  <meta name="twitter:image" content="home.webp">
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Azad Lal",
+      "jobTitle": "Software Engineer",
+      "description": "Software Engineer specializing in Python, Django, Flask, TypeScript, databases, and scalable web architecture.",
+      "url": "https://azadlal.in/",
+      "email": "mailto:azadlalpk@gmail.com",
+      "image": "home.webp",
+      "sameAs": [
+        "https://medium.com/@azadlal.lm8",
+        "https://www.linkedin.com/in/azad-lal",
+        "https://www.instagram.com/eight.route"
+      ],
+      "knowsAbout": [
+        "Python",
+        "Django",
+        "Flask",
+        "TypeScript",
+        "JavaScript",
+        "PostgreSQL",
+        "MongoDB",
+        "Redis",
+        "MySQL",
+        "Microservices Architecture",
+        "RESTful APIs"
+      ]
+    }
+  </script>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -21,6 +81,8 @@
 <body>
   <!-- Scroll Progress Indicator -->
   <div id="scroll-progress" class="scroll-progress"></div>
+
+  <main>
 
   <!-- Navigation Bar (Clean & Minimalist: Logo & View Portfolio) -->
   <!-- <header class="navbar" id="navbar">
@@ -118,9 +180,17 @@
   <section class="section about-section" id="about">
     <div class="container">
       <div class="section-header">
-        <div class="section-tag">
-          <i data-lucide="user"></i>
-          <span>know me</span>
+        <div class="section-tag-row">
+          <div class="section-tag">
+            <i data-lucide="user"></i>
+            <span>know me</span>
+          </div>
+          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="resume-tag-btn"
+            title="View Resume / CV">
+            <i data-lucide="file-text"></i>
+            <span>View Resume</span>
+            <i data-lucide="arrow-up-right" class="resume-arrow"></i>
+          </a>
         </div>
         <h2 class="section-title">Software Engineer</h2>
         <p class="section-subtitle">
@@ -754,11 +824,11 @@
               </svg>
               <span>WhatsApp</span>
             </a>
-            <!-- <a href="#" onclick="event.preventDefault(); alert('Resume download simulated.');" class="social-pill"
-              title="Download CV">
+
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-pill cv" title="View CV">
               <i data-lucide="file-text"></i>
-              <span>Resume PDF</span>
-            </a> -->
+              <span>View CV</span>
+            </a>
           </div>
         </div>
 
@@ -801,6 +871,7 @@
       </div>
     </div>
   </section>
+  </main>
 
   <!-- Footer -->
   <!-- <footer class="footer">
