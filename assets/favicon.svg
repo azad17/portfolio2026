@@ -2,18 +2,11 @@
   <!-- Green Circle -->
   <circle cx="32" cy="32" r="30" fill="#b3f728" />
 
-  <!-- Bold Black Lowercase 'a' centered vertically -->
+  <!-- Bold Black Lowercase 'a' -->
   <text x="24" y="42" text-anchor="middle"
     font-family="'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif"
     font-size="40" font-weight="800" fill="#000000">a</text>
 
-  <!-- Small Red Isometric Cube near baseline after 'a' -->
-  <g transform="translate(39, 31)">
-    <!-- Top face -->
-    <polygon points="6,0 12,3.4 6,6.8 0,3.4" fill="#ff5a5f" />
-    <!-- Left face -->
-    <polygon points="0,3.4 6,6.8 6,13.6 0,10.2" fill="#e11d2e" />
-    <!-- Right face -->
-    <polygon points="6,6.8 12,3.4 12,10.2 6,13.6" fill="#991b1b" />
-  </g>
+  <!-- Small Red Square after 'a' -->
+  <rect x="40" y="32" width="11" height="11" rx="1.5" fill="#ef233c" />
 </svg>

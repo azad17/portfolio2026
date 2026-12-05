@@ -130,5 +130,57 @@ document.addEventListener('DOMContentLoaded', () => {
       toast.classList.remove('show');
     }, 3200);
   }
+
+  // In-Page Resume / CV Viewer Modal
+  const cvModal = document.getElementById('cv-modal');
+  const cvPages = document.getElementById('cv-pages');
+  const cvIframe = document.getElementById('cv-iframe');
+  const cvBackdrop = document.getElementById('cv-modal-backdrop');
+  const closeCvBtn = document.getElementById('close-cv-modal');
+  const cvTriggers = document.querySelectorAll('[data-open-cv]');
+  const cvIframeUrl = 'assets/cv.pdf#toolbar=0&navpanes=0&view=Fit';
+
+  function openCvModal() {
+    if (!cvModal || !cvIframe) return;
+    if (cvPages) cvPages.hidden = true;
+    cvIframe.hidden = false;
+    if (!cvIframe.getAttribute('src')) {
+      cvIframe.setAttribute('src', cvIframeUrl);
+    }
+    cvModal.hidden = false;
+    document.body.classList.add('modal-open');
+    if (closeCvBtn) closeCvBtn.focus();
+  }
+
+  function closeCvModal() {
+    if (!cvModal) return;
+    cvModal.hidden = true;
+    document.body.classList.remove('modal-open');
+  }
+
+  cvTriggers.forEach(trigger => {
+    trigger.addEventListener('click', (e) => {
+      e.preventDefault();
+      openCvModal();
+    });
+  });
+
+  if (closeCvBtn) {
+    closeCvBtn.addEventListener('click', closeCvModal);
+  }
+
+  if (cvBackdrop) {
+    cvBackdrop.addEventListener('click', closeCvModal);
+  }
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && cvModal && !cvModal.hidden) {
+      closeCvModal();
+    }
+  });
+
+  if (window.location.hash === '#cv') {
+    openCvModal();
+  }
 });
 
