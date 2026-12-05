@@ -133,17 +133,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // In-Page Resume / CV Viewer Modal
   const cvModal = document.getElementById('cv-modal');
-  const cvPages = document.getElementById('cv-pages');
   const cvIframe = document.getElementById('cv-iframe');
   const cvBackdrop = document.getElementById('cv-modal-backdrop');
   const closeCvBtn = document.getElementById('close-cv-modal');
   const cvTriggers = document.querySelectorAll('[data-open-cv]');
-  const cvIframeUrl = 'assets/cv.pdf#toolbar=0&navpanes=0&view=Fit';
+  const cvIframeUrl = 'assets/cv.pdf#toolbar=0&navpanes=0&view=FitH';
 
   function openCvModal() {
     if (!cvModal || !cvIframe) return;
-    if (cvPages) cvPages.hidden = true;
-    cvIframe.hidden = false;
     if (!cvIframe.getAttribute('src')) {
       cvIframe.setAttribute('src', cvIframeUrl);
     }
