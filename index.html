@@ -185,7 +185,7 @@
             <i data-lucide="user"></i>
             <span>know me</span>
           </div>
-          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="resume-tag-btn"
+          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="resume-tag-btn" data-open-cv
             title="View Resume / CV">
             <i data-lucide="file-text"></i>
             <span>View Resume</span>
@@ -825,7 +825,8 @@
               <span>WhatsApp</span>
             </a>
 
-            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-pill cv" title="View CV">
+            <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="social-pill cv" data-open-cv
+              title="View CV">
               <i data-lucide="file-text"></i>
               <span>View CV</span>
             </a>
@@ -904,6 +905,38 @@
       </div>
     </div>
   </footer> -->
+
+  <!-- In-Page Resume / CV Viewer Modal -->
+  <div class="cv-modal" id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title" hidden>
+    <div class="cv-modal-backdrop" id="cv-modal-backdrop"></div>
+    <div class="cv-modal-dialog">
+      <div class="cv-modal-header">
+        <div class="cv-modal-title-wrap">
+          <i data-lucide="file-text" class="cv-modal-icon"></i>
+          <h2 class="cv-modal-title" id="cv-modal-title">Azad Lal &mdash; Resume / CV</h2>
+        </div>
+        <div class="cv-modal-actions">
+          <a href="assets/cv.pdf" download="Azad_Lal_CV.pdf" class="cv-modal-btn" title="Download PDF">
+            <i data-lucide="download"></i>
+            <span>Download</span>
+          </a>
+          <a href="assets/cv.pdf" target="_blank" rel="noopener noreferrer" class="cv-modal-btn"
+            title="Open in new tab">
+            <i data-lucide="external-link"></i>
+            <span>Open Tab</span>
+          </a>
+          <button type="button" class="cv-modal-close" id="close-cv-modal" aria-label="Close resume viewer"
+            title="Close">
+            <i data-lucide="x"></i>
+          </button>
+        </div>
+      </div>
+
+      <div class="cv-modal-body" id="cv-modal-body">
+        <iframe id="cv-iframe" class="cv-iframe" title="Azad Lal Resume PDF"></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- Notification Toast -->
   <div class="toast" id="toast">
