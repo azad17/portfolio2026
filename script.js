@@ -133,25 +133,90 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // In-Page Resume / CV Viewer Modal
   const cvModal = document.getElementById('cv-modal');
+  const cvModalBody = document.getElementById('cv-modal-body');
+  const cvPages = document.getElementById('cv-pages');
   const cvIframe = document.getElementById('cv-iframe');
   const cvBackdrop = document.getElementById('cv-modal-backdrop');
   const closeCvBtn = document.getElementById('close-cv-modal');
   const cvTriggers = document.querySelectorAll('[data-open-cv]');
+  const cvFileUrl = 'assets/cv.pdf';
   const cvIframeUrl = 'assets/cv.pdf#toolbar=0&navpanes=0&view=FitH';
+  let cvRendered = false;
+  let cvLoading = false;
+
+  function showIframeFallback() {
+    if (cvPages) cvPages.hidden = true;
+    if (cvIframe) {
+      cvIframe.hidden = false;
+      if (!cvIframe.getAttribute('src')) {
+        cvIframe.setAttribute('src', cvIframeUrl);
+      }
+    }
+  }
+
+  async function renderCvPages() {
+    if (cvRendered || cvLoading) return;
+    if (window.location.protocol === 'file:' || !window.pdfjsLib) {
+      showIframeFallback();
+      cvRendered = true;
+      return;
+    }
+
+    cvLoading = true;
+    if (cvPages) {
+      cvPages.hidden = false;
+      cvPages.innerHTML = '<p class="cv-status-msg">Loading resume...</p>';
+    }
+    if (cvIframe) cvIframe.hidden = true;
+
+    try {
+      window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'assets/pdfjs/pdf.worker.min.js';
+      const loadingTask = window.pdfjsLib.getDocument({
+        url: cvFileUrl,
+        disableWorker: !!window.pdfjsWorker,
+      });
+      const pdf = await loadingTask.promise;
+      if (!cvPages) return;
+      cvPages.innerHTML = '';
+
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const containerWidth = Math.min(820, Math.max((cvModalBody ? cvModalBody.clientWidth : window.innerWidth) - 32, 280));
+
+      for (let pageNum = 1; pageNum <= pdf.numPages; pageNum += 1) {
+        const page = await pdf.getPage(pageNum);
+        const baseViewport = page.getViewport({ scale: 1 });
+        const renderScale = (containerWidth / baseViewport.width) * dpr * 1.4;
+        const viewport = page.getViewport({ scale: renderScale });
+
+        const canvas = document.createElement('canvas');
+        canvas.className = 'cv-page-canvas';
+        canvas.width = Math.floor(viewport.width);
+        canvas.height = Math.floor(viewport.height);
+        await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+        cvPages.appendChild(canvas);
+      }
+      cvRendered = true;
+    } catch (err) {
+      showIframeFallback();
+    } finally {
+      cvLoading = false;
+    }
+  }
 
   function openCvModal() {
-    if (!cvModal || !cvIframe) return;
-    if (!cvIframe.getAttribute('src')) {
-      cvIframe.setAttribute('src', cvIframeUrl);
-    }
+    if (!cvModal) return;
     cvModal.hidden = false;
+    document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
+    if (cvModalBody) cvModalBody.scrollTop = 0;
+    renderCvPages();
     if (closeCvBtn) closeCvBtn.focus();
   }
 
   function closeCvModal() {
     if (!cvModal) return;
     cvModal.hidden = true;
+    document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
   }
 
