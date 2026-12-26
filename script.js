@@ -241,6 +241,219 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Manual Circular Spotlight Carousel for Projects (only center card plays GIF)
+  const projectsCarousel = document.getElementById('projects-carousel');
+  const projectsStage = document.getElementById('projects-stage');
+  const projectsPrevBtn = document.getElementById('projects-prev');
+  const projectsNextBtn = document.getElementById('projects-next');
+  const projectsCounter = document.getElementById('projects-counter');
+  const projectsDotsWrap = document.getElementById('projects-dots');
+
+  if (projectsStage) {
+    const cards = Array.from(projectsStage.querySelectorAll('.project-gif-card'));
+    const total = cards.length;
+    let activeIndex = 0;
+
+    // Build dot indicators
+    const dots = [];
+    if (projectsDotsWrap) {
+      cards.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = 'projects-dot';
+        dot.setAttribute('aria-label', `Show project ${idx + 1}`);
+        dot.addEventListener('click', () => goToSlide(idx));
+        projectsDotsWrap.appendChild(dot);
+        dots.push(dot);
+      });
+    }
+
+    // Capture frame 1 onto canvas for paused side cards + missing GIF fallback
+    cards.forEach((card) => {
+      const media = card.querySelector('.project-gif-media');
+      const img = card.querySelector('.project-gif-img');
+      const canvas = card.querySelector('.project-gif-still');
+      if (!media || !img || !canvas) return;
+
+      const captureStillFrame = () => {
+        media.classList.remove('is-missing');
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        try {
+          canvas.width = img.naturalWidth;
+          canvas.height = img.naturalHeight;
+          const ctx = canvas.getContext('2d');
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            canvas.classList.remove('no-frame');
+          }
+        } catch (err) {
+          canvas.classList.add('no-frame');
+        }
+      };
+
+      const markMissing = () => {
+        media.classList.add('is-missing');
+        canvas.classList.add('no-frame');
+      };
+
+      img.addEventListener('load', captureStillFrame);
+      img.addEventListener('error', markMissing);
+      if (img.complete) {
+        if (img.naturalWidth > 0) {
+          captureStillFrame();
+        } else {
+          markMissing();
+        }
+      }
+    });
+
+    function renderSlides() {
+      cards.forEach((card, idx) => {
+        card.classList.remove('is-active', 'is-prev', 'is-next', 'is-prev-2', 'is-next-2', 'is-hidden');
+        const diff = (idx - activeIndex + total) % total;
+
+        if (diff === 0) {
+          card.classList.add('is-active');
+          card.setAttribute('aria-hidden', 'false');
+        } else if (diff === 1) {
+          card.classList.add('is-next');
+          card.setAttribute('aria-hidden', 'true');
+        } else if (diff === total - 1) {
+          card.classList.add('is-prev');
+          card.setAttribute('aria-hidden', 'true');
+        } else if (diff === 2) {
+          card.classList.add('is-next-2');
+          card.setAttribute('aria-hidden', 'true');
+        } else if (diff === total - 2) {
+          card.classList.add('is-prev-2');
+          card.setAttribute('aria-hidden', 'true');
+        } else {
+          card.classList.add('is-hidden');
+          card.setAttribute('aria-hidden', 'true');
+        }
+      });
+
+      dots.forEach((dot, idx) => {
+        dot.classList.toggle('is-active', idx === activeIndex);
+      });
+
+      if (projectsCounter) {
+        projectsCounter.textContent = `${activeIndex + 1} / ${total}`;
+      }
+    }
+
+    function goToSlide(nextIndex) {
+      activeIndex = ((nextIndex % total) + total) % total;
+      renderSlides();
+    }
+
+    let suppressCardClick = false;
+
+    cards.forEach((card, idx) => {
+      card.addEventListener('click', (e) => {
+        if (suppressCardClick) {
+          e.preventDefault();
+          return;
+        }
+        if (idx !== activeIndex) {
+          e.preventDefault();
+          goToSlide(idx);
+        }
+      });
+    });
+
+    if (projectsPrevBtn) {
+      projectsPrevBtn.addEventListener('click', () => goToSlide(activeIndex - 1));
+    }
+
+    if (projectsNextBtn) {
+      projectsNextBtn.addEventListener('click', () => goToSlide(activeIndex + 1));
+    }
+
+    if (projectsCarousel) {
+      projectsCarousel.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') {
+          e.preventDefault();
+          goToSlide(activeIndex - 1);
+        } else if (e.key === 'ArrowRight') {
+          e.preventDefault();
+          goToSlide(activeIndex + 1);
+        }
+      });
+    }
+
+    // Mousepad / trackpad horizontal scroll support
+    let wheelCooldown = false;
+    let wheelAccum = 0;
+
+    projectsStage.addEventListener('wheel', (e) => {
+      const horizDelta = Math.abs(e.deltaX) > Math.abs(e.deltaY)
+        ? e.deltaX
+        : (e.shiftKey ? e.deltaY : 0);
+
+      if (Math.abs(horizDelta) < 4) return;
+      e.preventDefault();
+
+      if (wheelCooldown) return;
+      wheelAccum += horizDelta;
+
+      if (Math.abs(wheelAccum) >= 24) {
+        goToSlide(wheelAccum > 0 ? activeIndex + 1 : activeIndex - 1);
+        wheelAccum = 0;
+        wheelCooldown = true;
+        setTimeout(() => {
+          wheelCooldown = false;
+        }, 380);
+      }
+    }, { passive: false });
+
+    // Mouse drag support
+    let mouseDown = false;
+    let mouseStartX = 0;
+
+    projectsStage.addEventListener('mousedown', (e) => {
+      if (e.button !== 0 || e.target.closest('a, button')) return;
+      mouseDown = true;
+      mouseStartX = e.clientX;
+      projectsStage.classList.add('is-dragging');
+    });
+
+    window.addEventListener('mouseup', (e) => {
+      if (!mouseDown) return;
+      mouseDown = false;
+      projectsStage.classList.remove('is-dragging');
+      const dx = e.clientX - mouseStartX;
+      if (Math.abs(dx) > 40) {
+        suppressCardClick = true;
+        goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+        setTimeout(() => {
+          suppressCardClick = false;
+        }, 60);
+      }
+    });
+
+    // Touch swipe support for mobile & iPad
+    let touchStartX = 0;
+    let touchStartY = 0;
+
+    projectsStage.addEventListener('touchstart', (e) => {
+      if (!e.touches.length) return;
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    projectsStage.addEventListener('touchend', (e) => {
+      if (!e.changedTouches.length) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) {
+        goToSlide(dx < 0 ? activeIndex + 1 : activeIndex - 1);
+      }
+    }, { passive: true });
+
+    renderSlides();
+  }
+
   if (window.location.hash === '#cv') {
     openCvModal();
   }
