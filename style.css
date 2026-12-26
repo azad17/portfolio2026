@@ -413,6 +413,42 @@ img {
   transform: translateX(4px);
 }
 
+.btn-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 1.2rem;
+  border-radius: var(--radius-pill);
+  background: rgba(15, 20, 28, 0.58);
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  color: #ffffff;
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 8px 24px rgba(0, 0, 0, 0.35);
+  transition: all var(--transition-fast);
+}
+
+.btn-hero-secondary svg {
+  width: 16px;
+  height: 16px;
+  color: var(--accent-lime);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+
+.btn-hero-secondary:hover {
+  background: rgba(179, 247, 40, 0.16);
+  border-color: var(--accent-lime);
+  color: var(--accent-lime);
+  transform: translateY(-2px);
+}
+
+.btn-hero-secondary:hover svg {
+  transform: translate(2px, -2px);
+}
+
 /* --------------------------------------------------------------------------
    FIND ME SECTION (Transparent Glass Strip)
    -------------------------------------------------------------------------- */
@@ -781,6 +817,260 @@ img {
 /* --------------------------------------------------------------------------
    Skills & Technologies Section (Transparent Glass Tiles)
    -------------------------------------------------------------------------- */
+.projects-banner-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: clamp(1.25rem, 2.8vw, 1.85rem) clamp(1.35rem, 3vw, 2.1rem);
+  background: var(--bg-glass-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+  border-top-color: var(--border-glass-top);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-glass-md);
+  transition: all var(--transition-smooth);
+}
+
+.projects-banner-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-glass-hover);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-glass-lg);
+}
+
+.projects-banner-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+}
+
+.projects-banner-left .section-tag {
+  margin-bottom: 0.65rem;
+}
+
+.projects-banner-title {
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.03em;
+  margin-bottom: 0.35rem;
+}
+
+.projects-banner-desc {
+  font-size: clamp(0.86rem, 1.15vw, 0.95rem);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.projects-banner-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex-shrink: 0;
+  padding: 0.62rem 1.25rem;
+  background: var(--accent-lime);
+  color: var(--accent-lime-text);
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 700;
+  box-shadow: 0 6px 20px rgba(179, 247, 40, 0.32);
+  transition: transform var(--transition-fast), background-color var(--transition-fast);
+}
+
+.projects-banner-cta svg {
+  width: 16px;
+  height: 16px;
+  transition: transform var(--transition-fast);
+}
+
+.projects-banner-card:hover .projects-banner-cta {
+  background: var(--accent-lime-hover);
+}
+
+.projects-banner-card:hover .projects-banner-cta svg {
+  transform: translate(2px, -2px);
+}
+
+/* --------------------------------------------------------------------------
+   Dedicated Projects Page (projects.html)
+   -------------------------------------------------------------------------- */
+.projects-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 900;
+  background: rgba(6, 9, 16, 0.72);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border-bottom: 1px solid var(--border-glass);
+}
+
+.projects-topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  height: 64px;
+}
+
+.back-home-pill,
+.topbar-contact-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0.42rem 0.9rem;
+  border-radius: var(--radius-pill);
+  background: var(--bg-glass-chip);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  transition: all var(--transition-fast);
+}
+
+.back-home-pill svg,
+.topbar-contact-pill svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent-lime);
+}
+
+.back-home-pill:hover,
+.topbar-contact-pill:hover {
+  background: var(--accent-lime);
+  border-color: var(--accent-lime);
+  color: var(--accent-lime-text);
+}
+
+.back-home-pill:hover svg,
+.topbar-contact-pill:hover svg {
+  color: var(--accent-lime-text);
+}
+
+.projects-page-main {
+  padding-bottom: 3rem;
+}
+
+.projects-page-section {
+  padding-top: clamp(2rem, 4vw, 3rem);
+}
+
+.projects-page-title {
+  font-size: clamp(1.8rem, 3.6vw, 2.75rem);
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin-bottom: 0.65rem;
+}
+
+.workflows-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.2vw, 1.45rem);
+}
+
+.workflow-card {
+  background: var(--bg-glass-card);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--border-glass);
+  border-top-color: var(--border-glass-top);
+  border-radius: var(--radius-lg);
+  padding: clamp(0.85rem, 1.8vw, 1.1rem);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  box-shadow: var(--shadow-glass-md);
+  transition: border-color var(--transition-fast), transform var(--transition-smooth), background var(--transition-smooth);
+}
+
+.workflow-card:hover {
+  border-color: var(--border-hover);
+  background: var(--bg-glass-hover);
+  transform: translateY(-3px);
+}
+
+.workflow-card-head {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0 0.2rem;
+}
+
+.workflow-media .project-gif-img {
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.workflow-index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  height: 28px;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-sm);
+  background: rgba(179, 247, 40, 0.14);
+  border: 1px solid rgba(179, 247, 40, 0.35);
+  color: var(--accent-lime);
+  font-size: 0.76rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.workflow-title {
+  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
+  font-weight: 700;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.workflow-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  gap: 0.55rem;
+  padding: 0 0.25rem 0.15rem;
+}
+
+.workflow-desc {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.52;
+}
+
+.workflow-body .project-gif-link {
+  margin-top: auto;
+  padding-top: 0.2rem;
+}
+
+@media (max-width: 768px) {
+  .projects-banner-card {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .workflows-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .projects-topbar-inner .brand-logo {
+    display: none;
+  }
+
+  .btn-hero-secondary {
+    height: 44px;
+    padding: 0 1rem;
+    font-size: 0.88rem;
+  }
+}
+
 .tech-projects-block {
   margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
 }

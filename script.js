@@ -241,6 +241,23 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
+  // Bind missing-GIF placeholder fallback on standalone projects page (workflows-grid)
+  const workflowsGrid = document.getElementById('workflows-grid');
+  if (workflowsGrid) {
+    workflowsGrid.querySelectorAll('.project-gif-img').forEach((img) => {
+      const media = img.closest('.project-gif-media');
+      if (!media) return;
+      const markMissing = () => media.classList.add('is-missing');
+      const markLoaded = () => media.classList.remove('is-missing');
+      img.addEventListener('error', markMissing);
+      img.addEventListener('load', markLoaded);
+      if (img.complete) {
+        if (img.naturalWidth > 0) markLoaded();
+        else markMissing();
+      }
+    });
+  }
+
   // Manual Circular Spotlight Carousel for Projects (only center card plays GIF)
   const projectsCarousel = document.getElementById('projects-carousel');
   const projectsStage = document.getElementById('projects-stage');
